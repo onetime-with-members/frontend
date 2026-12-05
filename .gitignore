@@ -44,9 +44,5 @@ next-env.d.ts
 .vscode
 .idea
 
-# cloudflare
-.open-next
-.wrangler
-
 # cypress
 cypress/screenshots
