@@ -8,10 +8,10 @@
   **`allowBuilds`** 맵에서 패키지별 `true`/`false`로 관리합니다(이 버전 pnpm의 정식 필드).
   값이 비어 있거나 플레이스홀더 문자열이면 `pnpm install`이 `ERR_PNPM_IGNORED_BUILDS`로
   실패하고, `pnpm dev`도 사전 의존성 검사 단계에서 막힙니다. 네이티브 빌드가 필요한
-  패키지(`sharp`, `esbuild`, `@swc/core`, `cypress`, `msw`, `unrs-resolver`, `workerd`)는
+  패키지(`sharp`, `esbuild`, `@swc/core`, `cypress`, `msw`, `unrs-resolver`)는
   `true`로 둡니다.
 - 번들러: **webpack** (dev `next dev`·build `next build` 모두 webpack. dev 로그에
-  `(Turbopack)` 표기 없음). 배포는 `opennextjs-cloudflare`(Cloudflare Workers).
+  `(Turbopack)` 표기 없음). 운영 배포는 Docker와 GitHub Actions(`prod-cicd.yaml`)를 사용합니다.
 - Markdown(`.md`)을 원시 문자열로 import하기 위해 `next.config.ts`에서 webpack
   `asset/source`를 사용합니다. **별도 로더 의존성(raw-loader 등) 불필요.** `*.md` 모듈
   타입은 `src/features/guide/types/markdown.d.ts`의 `declare module '*.md'`로 선언합니다.
