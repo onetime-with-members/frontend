@@ -1,14 +1,33 @@
 import { routing } from './i18n/routing';
 import createMiddleware from 'next-intl/middleware';
-import { NextRequest } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
+
+const productionSiteHost = 'www.onetime-with-members.com';
+const productionSiteOrigin = `https://${productionSiteHost}`;
+const handleI18nRouting = createMiddleware(routing);
 
 export async function middleware(request: NextRequest) {
-  const { pathname } = request.nextUrl;
+  const { origin, pathname, search } = request.nextUrl;
+  const host = (
+    request.headers.get('x-forwarded-host') ??
+    request.headers.get('host') ??
+    request.nextUrl.host
+  ).toLowerCase();
 
-  const handleI18nRouting = createMiddleware(routing);
+  if (host === 'onetime-with-members.com') {
+    const destination = new URL(productionSiteOrigin);
+    destination.pathname = pathname;
+    destination.search = search;
+
+    return NextResponse.redirect(destination, 308);
+  }
+
   const response = handleI18nRouting(request);
 
-  response.headers.set('x-origin', request.nextUrl.origin);
+  response.headers.set(
+    'x-origin',
+    host === productionSiteHost ? productionSiteOrigin : origin,
+  );
   response.headers.set('x-pathname', pathname);
 
   return response;
