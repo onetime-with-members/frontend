@@ -1,5 +1,5 @@
 import { useShortUrlQuery } from '../../api/event.query';
-import { usePathname } from '@/i18n/navigation';
+import { usePathname } from 'next/navigation';
 
 export default function useShortUrl() {
   const pathname = usePathname();
