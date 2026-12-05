@@ -15,28 +15,20 @@ export default function DesktopSideContent() {
   const { data: event } = useEventQuery(params.id);
   const { data: schedules, isPending: isSchedulesPending } =
     useSchedulesQuery(event);
+  const hasNoSchedules = !isSchedulesPending && schedules.length === 0;
 
   return (
     <div className="hidden flex-col md:flex md:w-1/2">
       {event.event_status === 'CONFIRMED' && <ConfirmedTime />}
-      {!isSchedulesPending && schedules.length === 0 ? (
+      {hasNoSchedules && <EmptyEventBanner />}
+      <BannerList className="pt-2" />
+      <AdSenseUnit
+        slot={ADSENSE_SLOTS.eventDetail.desktop}
+        device="desktop"
+        className="mt-3"
+      />
+      {!hasNoSchedules && (
         <>
-          <BannerList className="pt-2" />
-          <AdSenseUnit
-            slot={ADSENSE_SLOTS.eventDetail.desktop}
-            device="desktop"
-            className="mt-3"
-          />
-          <EmptyEventBanner />
-        </>
-      ) : (
-        <>
-          <BannerList className="pt-2" />
-          <AdSenseUnit
-            slot={ADSENSE_SLOTS.eventDetail.desktop}
-            device="desktop"
-            className="mt-3"
-          />
           <RecommendedTimesHeading />
           <RecommendedTimesList />
         </>
